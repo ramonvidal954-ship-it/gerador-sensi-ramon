@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Sensi FF - RAMON 🔥</title>
+    <style>
+        body { font-family: Arial; background: #000; color: #fff; text-align: center; padding: 20px; }
+        select, button { padding: 10px; margin: 10px; font-size: 16px; }
+        #resultado { background: #111; border: 2px solid #ff0; padding: 20px; margin-top: 20px; border-radius: 10px; }
+        .sensi { font-size: 18px; font-weight: bold; color: #ff0; }
+    </style>
+</head>
+<body>
+    <h1>🔥 Gerador de Sensi FF - RAMON 💀</h1>
+    <p>Escolhe sua marca e estilo (Alta = CAPA MÁXIMA!):</p>
+    
+    <select id="marca">
+        <option value="">Selecione a marca</option>
+        <option value="samsung">Samsung</option>
+        <option value="xiaomi">Xiaomi</option>
+        <option value="motorola">Motorola</option>
+        <option value="lenovo">Lenovo Tab M9</option>
+    </select>
+    
+    <select id="estilo">
+        <option value="">Estilo de jogo</option>
+        <option value="alta">Sensi Alta (Rush/CAPA MÁXIMA)</option>
+        <option value="media">Sensi Média (Balanceada)</option>
+        <option value="baixa">Sensi Baixa (Precisa)</option>
+    </select>
+    
+    <br>
+    <button onclick="gerarSensi()">Gerar Minha Sensi 🔥</button>
+    
+    <div id="resultado"></div>
+
+    <script>
+        function gerarSensi() {
+            const marca = document.getElementById('marca').value;
+            const estilo = document.getElementById('estilo').value;
+            const resultado = document.getElementById('resultado');
+            
+            if (!marca || !estilo) {
+                resultado.innerHTML = '<p style="color:red;">Escolhe marca e estilo primeiro!</p>';
+                return;
+            }
+            
+            // Regras ATUALIZADAS pra CAPA (Alta: Red/2x/4x max headshot!)
+            const sensis = {
+                samsung: {
+                    alta: { geral: 128, red: 200, x2: 200, x4: 200, awm: 125, olha: 125, dpi: '560-650' },
+                    media: { geral: 180, red: 155, x2: 145, x4: 140, awm: 135, olha: 150, dpi: '500-600' },
+                    baixa: { geral: 160, red: 140, x2: 130, x4: 125, awm: 120, olha: 135, dpi: '450-550' }
+                },
+                xiaomi: {
+                    alta: { geral: 92, red: 200, x2: 200, x4: 200, awm: 91, olha: 95, dpi: '600-720' },
+                    media: { geral: 185, red: 160, x2: 150, x4: 145, awm: 140, olha: 155, dpi: '550-650' },
+                    baixa: { geral: 165, red: 145, x2: 135, x4: 130, awm: 125, olha: 140, dpi: '500-600' }
+                },
+                motorola: {
+                    alta: { geral: 112, red: 200, x2: 200, x4: 200, awm: 1, olha: 100, dpi: '432-520' },
+                    media: { geral: 175, red: 150, x2: 140, x4: 135, awm: 130, olha: 145, dpi: '480-580' },
+                    baixa: { geral: 155, red: 135, x2: 125, x4: 120, awm: 115, olha: 130, dpi: '430-530' }
+                },
+                lenovo: {
+                    alta: { geral: 139, red: 177, x2: 200, x4: 192, awm: 141, olha: 165, dpi: '411-500' },
+                    media: { geral: 120, red: 160, x2: 145, x4: 175, awm: 130, olha: 155, dpi: '400-450' },
+                    baixa: { geral: 100, red: 150, x2: 135, x4: 160, awm: 120, olha: 145, dpi: '380-420' }
+                }
+            };
+            
+            const sensi = sensis[marca][estilo];
+            resultado.innerHTML = `
+                <h2>Sensi RAMON pra ${marca.toUpperCase()} - ${estilo.toUpperCase()} 🔥</h2>
+                <div class="sensi">
+                    <p>Geral: ${sensi.geral}</p>
+                    <p>Red Dot: ${sensi.red}</p>
+                    <p>2x: ${sensi.x2}</p>
+                    <p>4x: ${sensi.x4}</p>
+                    <p>AWM: ${sensi.awm}</p>
+                    <p>Olhadinha: ${sensi.olha}</p>
+                    <p>DPI: ${sensi.dpi}</p>
+                </div>
+                <p><strong>Dica RAMON:</strong> Alta = CAPA VERMELHA! Testa X1, HUD 2/4 dedos. 💀</p>
+                <button onclick="copiar()">Copiar Sensi</button>
+            `;
+        }
+        
+        function copiar() {
+            const texto = document.querySelector('#resultado .sensi').innerText;
+            navigator.clipboard.writeText(texto).then(() => alert('Copiado pro RAMON COPIAR! Cola no FF.'));
+        }
+    </script>
+</body>
+  </html>
